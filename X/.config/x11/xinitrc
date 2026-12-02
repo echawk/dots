@@ -5,8 +5,8 @@ WM=${WM:-stumpwm}
 ! pidof pipewire && command -v pipewire && pipewire &
 ! pidof pipewire-pulse && command -v pipewire-pulse && pipewire-pulse &
 
-# Launch WM w/ dbus if available.
-if command -v dbus-launch; then
+# Launch WM w/ dbus if available, unless a session bus (e.g. guix home) exists.
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && command -v dbus-launch >/dev/null; then
     dbus-launch --exit-with-session "$WM"
 else
     exec "$WM"
