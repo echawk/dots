@@ -58,9 +58,12 @@ dotfiles repo, return a pathname that is located in the users home directory.
                     (subseq file-str (length prefix-str)))))))
 
 (defun make-link (from to)
-  (if (uiop:file-exists-p to)
+  ;; Check directories too, and pass -n: if TO is a symlink to a directory
+  ;; (a folded dir), plain `ln -s` would create the link *inside* it,
+  ;; i.e. inside this repo (e.g. X/.config/x11/x11).
+  (if (or (uiop:file-exists-p to) (uiop:directory-exists-p to))
       (format t "File '~a' already exists on the file system. Refusing to symlink '~a' to that path.~%" to from)
-      (uiop:run-program (concat/space `("ln -s " ,from ,to)))))
+      (uiop:run-program (concat/space `("ln -sn " ,(string-right-trim "/" from) ,(string-right-trim "/" to))))))
 
 (defun make-dir (dir)
   (if (uiop:directory-exists-p dir)
@@ -166,14 +169,23 @@ dotfiles repo, return a pathname that is located in the users home directory.
             do (when (uiop:directory-exists-p tgt-dir)
                  (del-dir (namestring tgt-dir))))))
 
+(defvar *non-stow-dirs* '(".git" "pyinfra")
+  "Top-level repo directories that are not stow packages.")
+
+(defun stow-packages (dir)
+  (remove-if (lambda (d)
+               (member (car (last (pathname-directory d)))
+                       *non-stow-dirs* :test #'string=))
+             (uiop:subdirectories dir)))
+
 (defun install-dots ()
   "Likely the behavior that you want from stow..."
   (let ((target (user-homedir-pathname))
         (dir    current-dir))
-    (mapcar (lambda (d) (stow d :target target)) (uiop:subdirectories dir))))
+    (mapcar (lambda (d) (stow d :target target)) (stow-packages dir))))
 
 (defun uninstall-dots ()
   "Uninstalls the dotfiles."
   (let ((target (user-homedir-pathname))
         (dir    current-dir))
-    (mapcar (lambda (d) (unstow d :target target)) (uiop:subdirectories dir))))
+    (mapcar (lambda (d) (unstow d :target target)) (stow-packages dir))))

@@ -1,6 +1,20 @@
 #!/bin/sh -e
 [ $(basename $PWD) = dots ] || exit 1
 
+# 1. Packages (see pyinfra/deploy.py). Skip with DOTS_SKIP_PKGS=1.
+if [ "${DOTS_SKIP_PKGS:-0}" != 1 ]; then
+    if command -v pyinfra >/dev/null 2>&1; then
+        pyinfra -y @local pyinfra/deploy.py
+    elif command -v uvx >/dev/null 2>&1; then
+        uvx pyinfra -y @local pyinfra/deploy.py
+    elif command -v pipx >/dev/null 2>&1; then
+        pipx run pyinfra -y @local pyinfra/deploy.py
+    else
+        echo "pyinfra not found (nor uvx/pipx); skipping package install." >&2
+    fi
+fi
+
+# 2. Symlink the dotfiles.
 lisps="ecl abcl sbcl"
 for lisp in $lisps; do if command -v "$lisp"; then LISP=$lisp; fi; done
 
