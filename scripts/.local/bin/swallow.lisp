@@ -1,4 +1,4 @@
-#!/usr/bin/sbcl --script
+;;#!/usr/bin/sbcl --script
 
 ;; Common Lisp rewrite of:
 ;; https://github.com/salman-abedin/devour/blob/master/devour.c

@@ -1,4 +1,4 @@
-#!/usr/bin/sbcl --script
+#!/usr/bin/env -S sbcl --script
 
 ;; Inspired by:
 ;; https://web.archive.org/web/20240430195410/https://aur.archlinux.org/cgit/aur.git/plain/wpa-psk.py?h=wpa-psk

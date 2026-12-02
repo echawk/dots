@@ -1,4 +1,4 @@
-#!/usr/bin/sbcl --script
+#!/usr/bin/env -S sbcl --script
 
 ;; Common Lisp port of the internet script for my status bar.
 

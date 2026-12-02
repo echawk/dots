@@ -1,4 +1,4 @@
-#!/usr/bin/sbcl --script
+#!/usr/bin/env -S sbcl --script
 
 ;; Simple utility for deterministic ssh keys.
 

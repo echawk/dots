@@ -1,4 +1,4 @@
-#!/usr/bin/sbcl --script
+#!/usr/bin/env -S sbcl --script
 
 ;; clopen - a Common Lisp "replacement" for xdg-open
 ;; Copyright (c) 2024, Ethan Hawk

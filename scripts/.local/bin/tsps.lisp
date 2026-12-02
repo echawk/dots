@@ -1,4 +1,4 @@
-#!/usr/bin/sbcl --script
+#!/usr/bin/env -S sbcl --script
 
 ;; Simple program to get TOTP codes.
 ;; Expects account tokens to be in ~/.config/totp/
