@@ -1,4 +1,5 @@
 (use-modules (gnu home)
+	         (gnu packages) ; specifications->packages
 	         (guix gexp)
 	         (gnu home services)
 	         (gnu home services desktop)
@@ -34,14 +35,23 @@
  (services
   (append
    (list
+    ;; guix home owns ~/.profile, ~/.bashrc and ~/.bash_profile, so stow
+    ;; cannot link shell/'s copies there.  Source the stowed files instead.
     (service home-bash-service-type
              (home-bash-configuration
-              (guix-defaults? #t)))
-    (simple-service 'inject-local-profile
+              (guix-defaults? #t)
+              (bashrc
+               (list
+                (plain-file "dots-shellrc"
+                            "
+[ -f \"$HOME/.config/shell/shellrc.sh\" ] && . \"$HOME/.config/shell/shellrc.sh\"
+")))))
+    (simple-service 'dots-profile
 		            home-shell-profile-service-type
 		            (list
-		             (plain-file "local-profile-injection"
+		             (plain-file "dots-profile"
 		                         "
+[ -f \"$HOME/.config/shell/profile.sh\" ] && . \"$HOME/.config/shell/profile.sh\"
 # Source local profile if it exists.
 if [ -f $HOME/.profile.local ]; then
   . $HOME/.profile.local
@@ -57,7 +67,12 @@ fi
     (service home-dbus-service-type)
     (service home-pipewire-service-type))
    %base-home-services))
- (packages (list htop
+ (packages
+  (append
+   ;; Needed by the dotfiles: package-vc (git), treesit grammars (cc, make),
+   ;; .sbclrc quicklisp bootstrap (curl).
+   (specifications->packages '("git" "curl" "gcc-toolchain" "make"))
+   (list htop
 
 		         dbus
 		         pipewire
@@ -85,5 +100,4 @@ fi
 		         ;; racket
 
                  ;; tectonic
-		         ))
-)
+		         ))))
