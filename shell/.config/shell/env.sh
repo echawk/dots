@@ -24,11 +24,11 @@ export FUZZY="fzf"
 export WM="stumpwm"     # bspwm dwm i3 herbstluftwm
 
 # FIXME: make this check for the OS as well.
-if command -v wpctl; then
+if command -v wpctl >/dev/null 2>&1; then
     export AUDIO="pipewire"
-elif command -v pactl; then
-    export AUDIO="puleaudio"
-elif command -v sndioctl; then
+elif command -v pactl >/dev/null 2>&1; then
+    export AUDIO="pulseaudio"
+elif command -v sndioctl >/dev/null 2>&1; then
     export AUDIO="sndio"
 else
     export AUDIO="alsa"
@@ -37,13 +37,18 @@ fi
 #export FILE="fff"
 case "$(uname)" in
     Linux)
-        export DISTRO="$(grep "ID"  /etc/os-release | cut -d'=' -f2)" #arch, void, kiss/carbs
+        export DISTRO="$(sed -n 's/^ID=//p' /etc/os-release | tr -d '"')" #arch, void, kiss/carbs
         ;;
 esac
 export XDG_CONFIG_HOME="${HOME}/.config"
 export XDG_DATA_HOME="${HOME}/.local/share"
 export XDG_CACHE_HOME="${HOME}/.cache"
-export XDG_RUNTIME_DIR="${HOME}/.cache/runtime"
+# Keep the session's runtime dir (elogind/systemd: /run/user/$UID); guix home
+# shepherd, pipewire and dbus put their sockets there. Fallback only if unset.
+if [ -z "$XDG_RUNTIME_DIR" ]; then
+    export XDG_RUNTIME_DIR="${HOME}/.cache/runtime"
+    mkdir -p -m 700 "$XDG_RUNTIME_DIR"
+fi
 export XDG_STATE_HOME="${HOME}/.local/state"
 
 export CHROME_FLAGS="--ignore-gpu-blocklist --enable-features=VaapiVideoDecoder,CanvasOopRasterization"
@@ -64,7 +69,7 @@ case "$(uname)" in
         export CMAKE_GENERATOR="Ninja"
         ;;
     Darwin)
-        if command -v brew; then
+        if command -v brew >/dev/null 2>&1; then
             export CPPFLAGS="-I$(brew --prefix)/include"
             export LDFLAGS="-L$(brew --prefix)/lib"
         fi
