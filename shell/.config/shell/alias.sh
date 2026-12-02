@@ -13,9 +13,9 @@ alias grp="git reset --patch"
 alias gdlc="git reset --hard HEAD^"
 
 # swallow cmds
-alias mpv="swallow mpv"
-alias zathura="swallow zathura"
-alias nsxiv="swallow nsxiv"
+#alias mpv="swallow mpv"
+#alias zathura="swallow zathura"
+#alias nsxiv="swallow nsxiv"
 
 alias viewpac="pacman -Qq | fzf --preview 'pacman -Qil {}' --layout=reverse --bind 'enter:execute(pacman -Qil {} | less)'"
 
@@ -24,3 +24,4 @@ alias irssi="irssi --config=$HOME/.config/irssi/config --home=$HOME/.config/irss
 # rss
 alias news="sfeed_curses $HOME/.config/sfeed/feeds/*"
 #alias news_update="sfeed_update $HOME/.config/sfeed/sfeedrc"
+alias rosetta="arch -x86_64 zsh"
