@@ -5,6 +5,7 @@ case "$-" in
 esac
 [ -f "$XDG_CONFIG_HOME/shell/alias.sh" ] && . "$XDG_CONFIG_HOME/shell/alias.sh"
 
+# FIXME: Add per-uname config/scripts to run to avoid cluttering this file.
 case "$(uname)" in
     Linux)
         export PATH=/var/db/kiss/repos/kiss-personal/bin:/usr/lib/ccache/bin:$PATH
@@ -21,6 +22,12 @@ case "$(uname)" in
         export KW_HOOK="$KW_HOOK:/var/db/kiss/repos/kiss-personal/hooks/kw-emacs"
 
         KISS_PATH="$HOME/.cache/kiss/hold:$KISS_PATH"
+        ;;
+    Darwin)
+        java_home="/Library/Java/JavaVirtualMachines/openjdk-25.jdk/Contents/Home/"
+        if [ -d "$java_home" ]; then
+            export JAVA_HOME="$java_home"
+        fi
         ;;
 esac
 
