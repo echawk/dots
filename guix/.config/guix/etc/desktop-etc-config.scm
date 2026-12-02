@@ -45,9 +45,6 @@
 
    (packages (append
               (list egl-wayland)
-              (map with-nvidia
-                   (list xorg-server
-                         xinit))
 		      %base-packages))
 
    ;; The list of user accounts ('root' is implicit).
@@ -64,7 +61,10 @@
    (services
     (append (list
 
-             (set-xorg-configuration
+             ;; No display manager here (only %base-services), so
+             ;; `set-xorg-configuration' would fail: it extends gdm-service-type.
+             ;; Provide an Xorg-configured `startx' instead (.profile runs it on tty1).
+             (service startx-command-service-type
               (xorg-configuration
                (server (with-nvidia xorg-server))
                (modules (cons %nvda %default-xorg-modules))
