@@ -711,7 +711,9 @@ the file.
   ;;(require 'shen-mode)
   (add-to-list 'treesit-language-source-alist
                '(shen "https://github.com/luizdemilon/tree-sitter-shen" nil "grammar/src"))
-  (treesit-install-language-grammar 'shen))
+  ;; Only build once; this needs a C compiler and network access.
+  (unless (treesit-language-available-p 'shen)
+    (treesit-install-language-grammar 'shen)))
 
 ;; --- end lisp setup ---
 
