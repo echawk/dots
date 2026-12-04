@@ -1,5 +1,5 @@
 (use-modules (gnu home)
-	         (gnu packages) ; specifications->packages
+	         (gnu packages)             ; specifications->packages
 	         (guix gexp)
 	         (gnu home services)
 	         (gnu home services desktop)
@@ -74,30 +74,30 @@ fi
    (specifications->packages '("git" "curl" "gcc-toolchain" "make"))
    (list htop
 
-		         dbus
-		         pipewire
+		 dbus
+		 pipewire
 
-                 ;; flatpak
+         ;; flatpak
 
-                 ;; st
-		         ;; alacritty
-		         ;; labwc
-                 ;; cage
+         ;; st
+		 ;; alacritty
+		 ;; labwc
+         ;; cage
 
-                 ;; quickshell
+         ;; quickshell
 
-                 ;; niri foot fuzzel mako wl-clipboard
+         ;; niri foot fuzzel mako wl-clipboard
 
 
-                 ;; xorg-server sx picom xclip xset hsetroot setxkbmap sxhkd
+         ;; xorg-server sx picom xclip xset hsetroot setxkbmap sxhkd
 
-		         ;; ungoogled-chromium
+		 ;; ungoogled-chromium
 
-		         emacs
+		 emacs
 
-                 ;; gcc clang
-		         sbcl
-		         ;; racket
+         ;; gcc clang
+		 sbcl
+		 ;; racket
 
-                 ;; tectonic
-		         ))))
+         ;; tectonic
+		 ))))
