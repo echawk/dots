@@ -349,22 +349,12 @@ command has been ran before.
           `(use-package ,arg :ensure ,ensure-p :defer ,defer-p))
         args)))
 
-;; Could now make the macro unhygeinic?
-(let ((defer-p nil)
-      (ensure-p t))
-  ;; Elisp programming libraries
-  (me/bulk-use-package
-   t nil
-   peg for eprolog reazon async)
-
-  (let ((ensure-p nil))
-    (me/bulk-use-package
-     nil nil
-     ux-setup ui-setup pl-setup pg-setup
-     ;; llm-setup
-     ;; mail-setup
-     ;; exwm-setup
-     )))
+;; llm-setup
+;; mail-setup
+;; exwm-setup
+(me/bulk-use-package
+ nil nil
+ ux-setup ui-setup pl-setup pg-setup)
 
 ;;https://github.com/jdtsmith/comint-fold
 
@@ -377,6 +367,7 @@ command has been ran before.
   :config
   (claude-code-ide-emacs-tools-setup))
 
-;; (use-package codex-ide
-;;   :vc (:url "https://github.com/dgillis/emacs-codex-ide" :rev :newest)
-;;   :bind ("C-c C-;" . codex-ide-menu))
+(use-package emacs-codex-ide
+  :ensure nil
+  :vc (:url "https://github.com/chihyang/emacs-codex-ide" :rev :newest)
+  :bind ("C-c C-;" . codex-ide-menu))
